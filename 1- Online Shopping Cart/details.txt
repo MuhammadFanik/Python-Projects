@@ -1,0 +1,89 @@
+Online Shopping Cart
+
+Classes to build:
+1. Product
+Attributes: product_id, name, price, category, stock
+
+Methods:
+1- get_details() — prints product details
+2- is_available() — checks if stock is greater than 0
+3- reduce_stock() — reduces stock by 1 when purchased
+
+
+
+2. Customer
+Attributes: customer_id, name, email, __password (private)
+
+Methods:
+1- get_details() — prints customer details
+2- verify_password(password) — checks if password matches
+
+
+
+3. Cart
+Attributes: customer (Customer object), items (empty dictionary — stores product and quantity)
+Methods:
+1- add_item(product, quantity) — adds product to cart, checks stock availability first
+2- remove_item(product) — removes product from cart
+3- view_cart() — prints all items in cart with quantities and prices
+4- get_total() — calculates and returns total price of all items
+
+
+
+4. Discount (Abstract class)
+Abstract methods:
+apply_discount(total) — no implementation
+
+Child classes:
+SeasonalDiscount — applies 10% discount
+LoyaltyDiscount — applies 20% discount
+StudentDiscount — applies 15% discount
+
+
+
+5. Payment (Abstract class)
+Abstract methods:
+process_payment(amount) — no implementation
+confirm_payment() — no implementation
+
+Child classes:
+CreditCardPayment — processes credit card payment
+PayPalPayment — processes PayPal payment
+CryptoPayment — processes crypto payment
+
+
+
+6. Order
+Attributes: order_id, customer (Customer object), cart (Cart object), discount (Discount object), payment (Payment object), status
+
+Methods:
+1- place_order() — calculates total, applies discount, processes payment, reduces stock, sets status to "Placed"
+2- get_order_summary() — prints full order details including customer, items, discount, total and payment method
+
+
+
+OOP Concepts covered:
+Classes and Objects — every entity is a class
+Encapsulation — __password in Customer
+Inheritance — Discount and Payment child classes
+Abstraction — Discount and Payment are abstract classes
+Aggregation — Cart has a Customer, Order has a Cart
+Polymorphism — different payment and discount types
+Private variables and getters/setters — password in Customer
+
+
+Steps to build it:
+Step 1 — Build the Product class and test it
+Step 2 — Build the Customer class and test it
+Step 3 — Build the Cart class, link it with Product and Customer, test adding and removing items
+Step 4 — Build the Discount abstract class and its three child classes
+Step 5 — Build the Payment abstract class and its three child classes
+Step 6 — Build the Order class that brings everything together
+Step 7 — Test the full flow:
+
+Tips:
+Build and test one class at a time before moving to the next
+Don't rush — make sure each class works perfectly before linking them together
+Add print statements throughout to see what's happening at each step
+
+Start with Step 1 and paste your code here when done!
